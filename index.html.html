@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKA - Mengenali Gaya Belajar Interaktif SMK</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #f0fdf4, #f8fafc);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Header/Navigation -->
+    <header class="w-full py-4 px-6 glass border-b border-slate-200 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-md shadow-emerald-200">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-slate-900">ARKA <span class="text-emerald-600">SMK</span></h1>
+                    <p class="text-xs text-slate-500 font-medium">Bimbingan & Konseling Interaktif</p>
+                </div>
+            </div>
+            
+            <div id="user-badge" class="hidden items-center gap-3 bg-slate-100 py-1.5 px-4 rounded-full border border-slate-200">
+                <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span id="badge-name" class="font-semibold text-sm text-slate-700">Siswa</span>
+                <span class="text-slate-300">|</span>
+                <span id="badge-class" class="text-xs text-slate-500 font-semibold bg-emerald-50/50 text-emerald-700 px-2 py-0.5 rounded">Kelas</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8 max-w-7xl w-full mx-auto">
+        
+        <!-- 1. LOGIN SECTION -->
+        <section id="section-login" class="w-full max-w-lg glass rounded-3xl border border-slate-200/80 shadow-2xl p-6 md:p-10 transition-all duration-500 transform">
+            <div class="text-center mb-8">
+                <span class="bg-emerald-100 text-emerald-800 font-bold text-xs uppercase px-3 py-1.5 rounded-full tracking-wider">Layanan Informasi BK</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-4 leading-tight">Mengenali Gaya Belajarmu!</h2>
+                <p class="text-slate-500 text-sm mt-2">Masuk untuk memulai asesmen gaya belajar agar belajarmu di SMK jauh lebih efektif & menyenangkan.</p>
+            </div>
+
+            <form id="form-login" class="space-y-5">
+                <div>
+                    <label class="block text-slate-700 text-sm font-bold mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user text-emerald-600 text-xs"></i> Nama Lengkap
+                    </label>
+                    <input type="text" id="input-nama" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" placeholder="Masukkan nama lengkapmu">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 text-sm font-bold mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-school text-emerald-600 text-xs"></i> Kelas 10
+                        </label>
+                        <select id="input-kelas" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all">
+                            <option value="X TO 1">X TO 1</option>
+                            <option value="X TO 2">X TO 2</option>
+                            <option value="X TM">X TM</option>
+                            <option value="X LK">X LK</option>
+                            <option value="X ULP">X ULP</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 text-sm font-bold mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-gears text-emerald-600 text-xs"></i> Program Keahlian / Jurusan
+                        </label>
+                        <select id="input-jurusan" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all">
+                            <option value="Teknik Otomotif">Teknik Otomotif</option>
+                            <option value="Teknik Mesin">Teknik Mesin</option>
+                            <option value="Usaha Layanan Wisata">Usaha Layanan Wisata</option>
+                            <option value="Layanan Kesehatan">Layanan Kesehatan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-emerald-200 transition-all flex justify-center items-center gap-2 mt-2 hover:scale-[1.01] active:scale-[0.99]">
+                    <span>Mulai Petualangan Belajar</span>
+                    <i class="fa-solid fa-arrow-right-long text-sm"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- 2. INTRO / PETUNJUK SECTION -->
+        <section id="section-intro" class="hidden w-full max-w-4xl glass rounded-3xl border border-slate-200 shadow-2xl p-6 md:p-10 transition-all duration-500">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-2/5 flex justify-center">
+                    <div class="relative w-64 h-64 bg-emerald-50 rounded-full flex items-center justify-center border-4 border-emerald-500/10 shadow-inner">
+                        <i class="fa-solid fa-user-astronaut text-8xl text-emerald-600 animate-bounce"></i>
+                        <span class="absolute -top-2 -right-2 bg-yellow-400 text-slate-900 text-xs font-black px-3 py-1 rounded-full shadow rotate-12">Hai SMK Hebat!</span>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-3/5 space-y-5">
+                    <h2 class="text-3xl font-extrabold text-slate-900 leading-tight">Halo <span id="intro-username" class="text-emerald-600">Siswa</span>, Yuk Temukan Gaya Belajarmu!</h2>
+                    
+                    <div class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <p>Setiap orang memiliki jalan tercepat dalam menyerap ilmu. Di kelas 10 SMK ini, kamu akan menghadapi banyak praktikum, teori, dan praktik industri. Mengetahui cara belajar terbaikmu akan membantumu meraih prestasi terbaik.</p>
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-100 flex items-start gap-3 mt-4">
+                            <i class="fa-solid fa-circle-info text-emerald-600 text-lg mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-emerald-950 text-xs">Petunjuk Pengisian:</h4>
+                                <ul class="list-disc list-inside mt-1 text-xs space-y-1 text-slate-700">
+                                    <li>Asesmen terdiri dari <b>30 soal interaktif</b>.</li>
+                                    <li>Pilihlah salah satu opsi yang paling menggambarkan <b>kebiasaan nyatamu</b> saat belajar atau beraktivitas sehari-hari.</li>
+                                    <li>Tidak ada jawaban benar/salah, jadilah dirimu sendiri secara jujur!</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <button id="btn-start-quiz" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-emerald-200 transition-all flex justify-center items-center gap-2 hover:scale-[1.01] active:scale-[0.99]">
+                            <span>Siap, Mulai Sekarang!</span>
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE QUIZ SECTION (30 SOAL) -->
+        <section id="section-quiz" class="hidden w-full max-w-4xl glass rounded-3xl border border-slate-200 shadow-2xl p-6 md:p-8 transition-all duration-500">
+            <!-- Progress Bar Header -->
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Asesmen Berlangsung</span>
+                    <span id="quiz-question-number" class="text-xs font-bold text-slate-500">Soal 1 dari 30</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                    <i class="fa-regular fa-clock text-emerald-600"></i>
+                    <span id="quiz-timer">00:00</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 h-2.5 rounded-full mb-8 overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Question & Options area -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <!-- Left panel with graphics & indicator -->
+                <div class="md:col-span-4 flex flex-col items-center justify-center bg-slate-50/50 p-6 rounded-2xl border border-slate-100 text-center">
+                    <div id="question-icon" class="w-20 h-20 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mb-4 shadow">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">Kategori Kebiasaan</span>
+                    <p id="question-category" class="font-bold text-slate-700 mt-1">Belajar di Kelas</p>
+                </div>
+
+                <!-- Right panel with actual dynamic question text and options -->
+                <div class="md:col-span-8 space-y-6">
+                    <div class="bg-white/80 p-6 rounded-2xl border border-slate-200/60 shadow-sm">
+                        <h3 id="quiz-question-text" class="text-lg md:text-xl font-bold text-slate-900 leading-snug">Memuat pertanyaan...</h3>
+                    </div>
+
+                    <!-- Dynamic Options Container -->
+                    <div id="quiz-options-container" class="space-y-3.5">
+                        <!-- Options generated here dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Navigation -->
+            <div class="flex justify-between items-center mt-10 border-t border-slate-200 pt-6">
+                <button id="btn-quiz-prev" class="px-5 py-3 rounded-xl border border-slate-200 text-slate-500 font-bold text-sm flex items-center gap-2 hover:bg-slate-50 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Sebelumnya</span>
+                </button>
+
+                <!-- Mini Grid Quick Navigate -->
+                <button id="btn-open-grid" class="p-3 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold text-sm transition-all" title="Lihat semua nomor">
+                    <i class="fa-solid fa-table-cells"></i>
+                </button>
+
+                <button id="btn-quiz-next" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 hover:shadow-lg hover:shadow-emerald-100 active:scale-95 transition-all">
+                    <span>Berikutnya</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- QUICK NAVIGATION MODAL -->
+        <div id="grid-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+            <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 animate-scaleUp">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-extrabold text-lg text-slate-900">Daftar Soal Asesmen</h4>
+                    <button id="btn-close-grid" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Pilih nomor langsung untuk meninjau atau mengganti jawabanmu.</p>
+                <div id="quiz-grid-container" class="grid grid-cols-6 gap-2 max-h-60 overflow-y-auto p-1 custom-scrollbar">
+                    <!-- 30 Buttons here -->
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button id="btn-close-grid-ok" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold py-2.5 px-5 rounded-xl transition-all">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. RESULTS SECTION -->
+        <section id="section-result" class="hidden w-full max-w-5xl glass rounded-3xl border border-slate-200 shadow-2xl p-6 md:p-10 transition-all duration-500">
+            <div class="text-center mb-8 border-b border-slate-200 pb-6">
+                <span class="bg-emerald-100 text-emerald-800 font-bold text-xs uppercase px-3 py-1.5 rounded-full tracking-wider">Hasil Analisis BK</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-4 leading-tight">Profil Gaya Belajarmu Berhasil Dianalisis!</h2>
+                <p class="text-slate-500 text-sm mt-2">Berikut adalah gambaran cara otakmu menyerap informasi secara optimal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-10">
+                <!-- Left panel - Graph / Charts -->
+                <div class="lg:col-span-5 bg-white/60 p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-pie text-emerald-600"></i> Persentase V-A-K</h3>
+                        <p class="text-xs text-slate-500 mb-6 leading-relaxed">Nilaimu dihitung langsung dari preferensi jawaban terhadap 30 soal yang dijawab.</p>
+                    </div>
+
+                    <!-- Modern Custom Bars Chart with percentages -->
+                    <div class="space-y-5">
+                        <!-- Visual -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-sm">
+                                <span class="font-bold text-blue-700 flex items-center gap-2"><i class="fa-solid fa-eye"></i> Visual (Melihat)</span>
+                                <span id="val-visual-pct" class="font-extrabold text-slate-800">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden flex">
+                                <div id="bar-visual" class="bg-gradient-to-r from-blue-400 to-blue-600 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <!-- Auditory -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-sm">
+                                <span class="font-bold text-amber-600 flex items-center gap-2"><i class="fa-solid fa-ear-listening"></i> Auditori (Mendengar)</span>
+                                <span id="val-auditori-pct" class="font-extrabold text-slate-800">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden flex">
+                                <div id="bar-auditori" class="bg-gradient-to-r from-amber-400 to-amber-600 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <!-- Kinestetik -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1 text-sm">
+                                <span class="font-bold text-rose-600 flex items-center gap-2"><i class="fa-solid fa-hand-holding-hand"></i> Kinestetik (Praktik)</span>
+                                <span id="val-kinesthetic-pct" class="font-extrabold text-slate-800">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden flex">
+                                <div id="bar-kinesthetic" class="bg-gradient-to-r from-rose-400 to-rose-600 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 bg-emerald-50/50 -mx-6 -mb-6 p-6 rounded-b-2xl">
+                        <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest block mb-1">Gaya Belajar Dominan Anda:</span>
+                        <div id="dominant-badge-box" class="flex items-center gap-2 mt-2">
+                            <span id="txt-dominant" class="text-lg font-extrabold text-emerald-950">Menghitung...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right panel - Detailed Explanation Box -->
+                <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-xl mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-address-card text-emerald-600"></i> Karakteristik Belajarmu
+                        </h3>
+                        <p class="text-slate-500 text-xs mb-4">Gaya belajar ini sangat memengaruhi performamu terutama pada mata pelajaran kejuruan produktif.</p>
+                        
+                        <div id="gaya-deskripsi-container" class="space-y-4">
+                            <!-- Dynamic Content Inserted Here -->
+                        </div>
+                    </div>
+
+                    <!-- SMK context alert -->
+                    <div class="mt-6 bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-start gap-3">
+                        <i class="fa-solid fa-circle-exclamation text-blue-600 text-lg mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-blue-950 text-xs">Penting untuk Jurusanmu!</h4>
+                            <p id="smk-jurusan-advice" class="text-xs text-blue-900/80 mt-1">Siswa kejuruan memerlukan strategi belajar produktif yang tepat agar cepat beradaptasi dengan dunia kerja.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRATEGY PLANNER INTERACTIVE -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 mb-8">
+                <div class="mb-6">
+                    <span class="bg-blue-100 text-blue-800 font-bold text-[10px] uppercase px-2.5 py-1 rounded-full">Rencana Aksi Personal</span>
+                    <h3 class="text-2xl font-black text-slate-900 mt-2">Rancang Strategi Belajarmu Sendiri</h3>
+                    <p class="text-xs text-slate-500 mt-1">Pilih strategi berikut yang menurutmu paling menyenangkan untuk kamu terapkan di sekolah & rumah (Silakan klik opsi yang sesuai).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="planner-strategies-options">
+                    <!-- Loaded dynamically based on score -->
+                </div>
+
+                <!-- Personal Commitment Box -->
+                <div class="mt-6 pt-6 border-t border-slate-200">
+                    <label class="block text-slate-700 text-xs font-extrabold uppercase tracking-wide mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-nib text-emerald-600"></i> Komitmen Belajarku (Tuliskan secara personal):
+                    </label>
+                    <textarea id="text-commitment" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" rows="3" placeholder="Contoh: Saya akan mulai menggunakan visual mindmap saat merangkum modul praktik produktif..."></textarea>
+                </div>
+            </div>
+
+            <!-- Action buttons for results -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-end">
+                <button id="btn-print-report" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Cetak / Simpan PDF</span>
+                </button>
+                <button id="btn-restart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-6 rounded-xl border border-slate-200 transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Asesmen Ulang</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 text-center text-xs text-slate-400 border-t border-slate-100 bg-white/40 mt-10 print:hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 ARKA - Layanan Informasi Guru BK SMK Indonesia. Bebas dimodifikasi untuk kepentingan pendidikan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA ASESMEN GAYA BELAJAR (30 SOAL KHUSUS SMK) ---
+        // V = Visual, A = Auditori, K = Kinestetik
+        const questions = [
+            {
+                id: 1,
+                category: "Belajar di Kelas",
+                text: "Saat guru BK menjelaskan suatu materi teori di depan kelas, saya paling cepat menangkap informasinya melalui...",
+                options: [
+                    { key: "V", text: "Membaca diagram, infografis, atau slide PowerPoint guru yang penuh warna." },
+                    { key: "A", text: "Mendengarkan penjelasan lisan atau analogi cerita seru yang diceritakan guru." },
+                    { key: "K", text: "Menulis poin pentingnya sambil menggerakkan pulpen atau langsung memperagakannya." }
+                ]
+            },
+            {
+                id: 2,
+                category: "Menggunakan Manual Alat/Mesin/Software",
+                text: "Ketika harus mempelajari software desain baru atau mesin baru di bengkel/lab sekolah, saya biasanya...",
+                options: [
+                    { key: "V", text: "Mencari petunjuk bergambar atau tutorial video YouTube langkah demi langkah." },
+                    { key: "A", text: "Meminta guru, instruktur, atau teman yang bisa untuk membicarakannya/menjelaskannya langsung." },
+                    { key: "K", text: "Langsung menekan tombol-tombolnya dan mencoba mengoperasikannya sendiri (trial-error)." }
+                ]
+            },
+            {
+                id: 3,
+                category: "Cara Mengingat Materi",
+                text: "Agar mudah mengingat singkatan atau istilah teknis yang rumit dari pelajaran produktif SMK, saya lebih suka...",
+                options: [
+                    { key: "V", text: "Melihat coretan mindmap, gambar warna-warni, atau tulisan yang saya beri stabilo terang." },
+                    { key: "A", text: "Mengulangi kata tersebut keras-keras atau menyanyikannya dengan nada tertentu." },
+                    { key: "K", text: "Menulis kata tersebut berkali-kali di kertas coretan atau meragakannya dengan tangan." }
+                ]
+            },
+            {
+                id: 4,
+                category: "Kerja Kelompok/Diskusi",
+                text: "Saat berdiskusi kelompok di kelas untuk tugas analisis studi kasus, saya cenderung...",
+                options: [
+                    { key: "V", text: "Sering mengamati raut wajah teman-teman, mencatat jalannya diskusi dalam diagram." },
+                    { key: "A", text: "Menjadi pendengar aktif, suka mengajukan pertanyaan suara, dan beropini lisan secara antusias." },
+                    { key: "K", text: "Banyak melakukan gestur gerakan tangan, berdiri, atau berjalan di sekitar meja kerja." }
+                ]
+            },
+            {
+                id: 5,
+                category: "Kebiasaan Membaca",
+                text: "Saat membaca modul ajar di ponsel pintar atau buku cetak, yang paling mengganggu saya adalah...",
+                options: [
+                    { key: "V", text: "Tampilan teks yang terlalu monoton, rapat, tanpa ada ilustrasi, gambar, atau spasi." },
+                    { key: "A", text: "Suara bising orang di sekitar saya atau musik keras di dekat saya." },
+                    { key: "K", text: "Harus duduk diam terlalu lama di satu kursi tanpa bisa menggoyang kaki atau bersandar bebas." }
+                ]
+            },
+            {
+                id: 6,
+                category: "Penilaian Guru BK",
+                text: "Cara belajar mandiri paling nyaman yang biasa saya lakukan di rumah sebelum ujian teori BK adalah...",
+                options: [
+                    { key: "V", text: "Membuat ringkasan visual dengan poster kecil atau lembaran catatan estetik." },
+                    { key: "A", text: "Merekam suara saya sendiri saat membaca materi kemudian mendengarkannya kembali." },
+                    { key: "K", text: "Berjalan bolak-balik di kamar sambil membawa catatan untuk melatih fokus pikiran." }
+                ]
+            },
+            {
+                id: 7,
+                category: "Fokus Konsentrasi",
+                text: "Saat mendengarkan presentasi laporan teman kelompok lain, konsentrasi saya paling mudah teralihkan jika...",
+                options: [
+                    { key: "V", text: "Ada orang yang berjalan-jalan atau beraktivitas tidak teratur di sekitar ruang kelas." },
+                    { key: "A", text: "Ada bisikan tetangga sebelah bangku atau deru suara motor yang berisik di luar." },
+                    { key: "K", text: "Suhu ruangan terlalu panas, kursi tidak nyaman, atau saya dipaksa diam tak bergerak." }
+                ]
+            },
+            {
+                id: 8,
+                category: "Memecahkan Masalah Praktik",
+                text: "Jika rakitan atau pemrograman praktikum saya error/gagal bekerja, langkah pertama saya adalah...",
+                options: [
+                    { key: "V", text: "Mencari petunjuk visual, gambar skema rangkaian, atau membaca kode di layar teliti." },
+                    { key: "A", text: "Mendiskusikannya keras-keras dengan teman sebangku guna memikirkan jalan keluarnya." },
+                    { key: "K", text: "Membongkar kembali rakitan tersebut, memegang fisik kabel, atau menguji coba ulang secara manual." }
+                ]
+            },
+            {
+                id: 9,
+                category: "Menyampaikan Informasi",
+                text: "Bila diminta menjelaskan cara pengerjaan suatu alat kepada teman sekelas, saya lebih lancar bila...",
+                options: [
+                    { key: "V", text: "Menggambarkannya di papan tulis atau menunjuk ke poster/gambar alatnya." },
+                    { key: "A", text: "Berbicara langsung menjelaskan langkah demi langkah secara mendetail melalui suara." },
+                    { key: "K", text: "Memegang langsung alatnya dan mempraktikkan gerakan operasionalnya di depan mereka." }
+                ]
+            },
+            {
+                id: 10,
+                category: "Hobi dan Aktivitas Luar",
+                text: "Aktivitas di luar sekolah yang paling sering saya nikmati di waktu luang adalah...",
+                options: [
+                    { key: "V", text: "Menonton film/anime, scrolling konten video menarik di media sosial, atau menggambar." },
+                    { key: "A", text: "Mendengarkan playlist musik, podcast edukasi, atau mengobrol lama via telepon." },
+                    { key: "K", text: "Bermain olahraga fisik, merakit komponen mekanik/elektronika ringan, atau memasak." }
+                ]
+            },
+            {
+                id: 11,
+                category: "Cara Mengekspresikan Emosi",
+                text: "Saat sedang sangat gembira atau antusias di kelas, biasanya saya cenderung...",
+                options: [
+                    { key: "V", text: "Tersenyum lebar, mata berbinar-binar cerah, dan tampak bergairah dari ekspresi wajah." },
+                    { key: "A", text: "Berteriak heboh, bersorak gembira, atau berbicara cepat menceritakan kebahagiaan itu." },
+                    { key: "K", text: "Melompat, bertepuk tangan kencang, melakukan high-five, atau merangkul bahu teman terdekat." }
+                ]
+            },
+            {
+                id: 12,
+                category: "Umpan Balik Guru BK",
+                text: "Umpan balik (feedback) dari guru produktif/BK yang paling memicu semangat belajar saya yaitu...",
+                options: [
+                    { key: "V", text: "Komentar tertulis dengan coretan spidol merah/bintang emas di atas hasil kerja lembar tugas." },
+                    { key: "A", text: "Pujian lisan yang diucapkan guru secara langsung di depan seluruh siswa di kelas." },
+                    { key: "K", text: "Jabat tangan hangat dari guru atau pundak saya ditepuk ramah sebagai tanda apresiasi." }
+                ]
+            },
+            {
+                id: 13,
+                category: "Persiapan Praktik Kerja Industri",
+                text: "Dalam membayangkan persiapan magang industri kelak, ketakutan terbesar saya terkait cara kerja adalah...",
+                options: [
+                    { key: "V", text: "Tidak disediakannya bagan prosedur tertulis atau instruksi visual pengerjaan yang jelas." },
+                    { key: "A", text: "Pembimbing industri yang bicaranya terlalu cepat atau instruksi lisannya kurang jelas terdengar." },
+                    { key: "K", text: "Dibatasi gerak fisiknya, misal hanya disuruh duduk diam mengamati tanpa boleh mencoba langsung." }
+                ]
+            },
+            {
+                id: 14,
+                category: "Memilih Tempat Duduk",
+                text: "Saat memasuki lab komputer atau ruang teori baru, tempat duduk idaman saya agar fokus belajar adalah...",
+                options: [
+                    { key: "V", text: "Di depan barisan tengah agar pandangan mata saya langsung terarah ke papan tulis / proyektor." },
+                    { key: "A", text: "Dekat dengan meja guru atau di tengah ruangan agar semua instruksi suara terdengar jernih." },
+                    { key: "K", text: "Di baris paling pinggir atau pojok belakang agar mudah bergerak atau dekat ke alat praktik." }
+                ]
+            },
+            {
+                id: 15,
+                category: "Gaya Bahasa dan Bicara",
+                text: "Saat sedang menjelaskan rencana kerja atau mengobrol dengan teman sekolah, saya sering kali...",
+                options: [
+                    { key: "V", text: "Berbicara dengan tempo agak cepat dan kerap memakai kata rujukan visual seperti: 'Lihat deh', 'Bayangkan'." },
+                    { key: "A", text: "Mengontrol nada bicara saya secara berirama, menggunakan kata-kata pendengaran: 'Dengerin dulu', 'Kedengarannya bagus'." },
+                    { key: "K", text: "Berbicara perlahan dengan jeda, banyak menggunakan kata berenergi fisik: 'Yuk gerak', 'Kita pegang/sentuh'." }
+                ]
+            },
+            {
+                id: 16,
+                category: "Menghafal Kosa Kata Baru",
+                text: "Cara paling mudah bagi saya untuk menghafalkan kosakata teknis bahasa Inggris kejuruan adalah...",
+                options: [
+                    { key: "V", text: "Melihat gambar flashcard yang mencocokkan kata dengan simbol gambarnya." },
+                    { key: "A", text: "Mengucapkan kata tersebut berulang kali secara lantang atau mengejanya keras-keras." },
+                    { key: "K", text: "Mengaitkan kata itu dengan gerakan fisik tertentu atau menulisnya langsung pada objek aslinya." }
+                ]
+            },
+            {
+                id: 17,
+                category: "Tipe Media Pembelajaran Favorit",
+                text: "Format konten belajar digital BK yang paling saya sukai ketika belajar mandiri lewat HP adalah...",
+                options: [
+                    { key: "V", text: "Komik pembelajaran, infografis berwarna warni, atau slideshow visual interaktif." },
+                    { key: "A", text: "Audio book, podcast bimbingan, atau penjelasan materi dari rekaman suara guru." },
+                    { key: "K", text: "Game kuis interaktif, drag-and-drop menu, atau simulasi klik yang menuntut respons jari tangan." }
+                ]
+            },
+            {
+                id: 18,
+                category: "Menghadapi Petunjuk Arah",
+                text: "Ketika mengunjungi lokasi industri/pameran baru dan tersesat, cara terbaik saya untuk orientasi arah yaitu...",
+                options: [
+                    { key: "V", text: "Membaca peta denah cetak / Google Maps dan menganalisis simbol gambarnya secara mandiri." },
+                    { key: "A", text: "Bertanya langsung kepada petugas keamanan atau orang sekitar dan mendengarkan arahannya." },
+                    { key: "K", text: "Berjalan terus menyusuri jalan setapak sambil merasakan navigasi insting wilayah itu." }
+                ]
+            },
+            {
+                id: 19,
+                category: "Cara Menyusun Laporan Praktik",
+                text: "Saat menyusun naskah laporan hasil praktik kerja bengkel atau lab, saya lebih menikmati...",
+                options: [
+                    { key: "V", text: "Merapikan tata letak (layout), menyisipkan tabel berwarna, grafik, serta foto dokumentasi." },
+                    { key: "A", text: "Mendiktekan kalimat laporan dengan suara lalu meminta teman/sistem mengetiknya otomatis." },
+                    { key: "K", text: "Merakit kembali sampel fisik pengerjaan untuk diuji ulang guna memvalidasi data laporan." }
+                ]
+            },
+            {
+                id: 20,
+                category: "Perilaku Saat Melamun",
+                text: "Ketika pikiran saya sedang kosong atau melamun saat jam istirahat sekolah, saya biasanya...",
+                options: [
+                    { key: "V", text: "Menatap kosong ke luar jendela, memandangi dekorasi ruang kelas, atau mencorat-coret kertas kosong." },
+                    { key: "A", text: "Menggumamkan melodi lagu, bersiul lirih, atau mengajak mengobrol diri sendiri dalam hati." },
+                    { key: "K", text: "Mengetukkan jari ke meja, memainkan gantungan kunci, atau memutar-mutar pulpen di jari tangan." }
+                ]
+            },
+            {
+                id: 21,
+                category: "Pelajaran Teori vs Praktik",
+                text: "Mengapa saya menyukai jam praktikum kejuruan (produktif) dibandingkan jam teori biasa?",
+                options: [
+                    { key: "V", text: "Karena di ruang praktikum banyak terdapat poster skema alat, visualisasi modern, dan layar monitor kerja." },
+                    { key: "A", text: "Karena instruktur praktik sering berdiskusi dua arah secara langsung dengan gaya bahasa kasual." },
+                    { key: "K", text: "Karena saya bisa langsung menyentuh alat asli, meraba bahan, dan bergerak aktif tanpa bosan." }
+                ]
+            },
+            {
+                id: 22,
+                category: "Mengingat Pertemuan",
+                text: "Saat teringat pertemuan seru dengan alumni SMK yang sukses beberapa hari lalu, yang paling saya ingat adalah...",
+                options: [
+                    { key: "V", text: "Wajah sang alumni, gaya pakaian formalnya yang keren, atau video presentasi yang diputarnya." },
+                    { key: "A", text: "Suara bicaranya yang tegas, humor/lelucon yang dilontarkannya, atau motivasi lisannya." },
+                    { key: "K", text: "Suasana ruang pertemuan yang ramah, atau momen saat kami berpose jabat tangan bersama." }
+                ]
+            },
+            {
+                id: 23,
+                category: "Instruksi Tugas Mandiri",
+                text: "Bila guru memberikan instruksi tugas BK, saya lebih minim melakukan kesalahan pengerjaan jika...",
+                options: [
+                    { key: "V", text: "Guru menuliskan detail poin instruksinya secara runut di papan tulis atau WA Group kelas." },
+                    { key: "A", text: "Guru mengatakannya langsung secara perlahan dan menjawab pertanyaan klarifikasi suara saya." },
+                    { key: "K", text: "Guru mencontohkan gerakan pengerjaannya (roleplay) terlebih dahulu di hadapan siswa." }
+                ]
+            },
+            {
+                id: 24,
+                category: "Mengisi Waktu Luang di Kelas",
+                text: "Saat kelas kosong karena guru berhalangan hadir, aktivitas spontan yang saya pilih adalah...",
+                options: [
+                    { key: "V", text: "Membaca komik/novel visual atau melihat-lihat foto-foto keren di galeri smartphone." },
+                    { key: "A", text: "Mengobrol seru dengan teman-teman membahas topik hangat terkini di sekolah." },
+                    { key: "K", text: "Berdiri berjalan menuju kantin, mencuci muka di wastafel, atau merapikan meja kursi kelas." }
+                ]
+            },
+            {
+                id: 25,
+                category: "Merespons Media Presentasi",
+                text: "Dalam menilai slide presentasi kelompok lain di kelas, menurut saya slide yang paling bagus yaitu...",
+                options: [
+                    { key: "V", text: "Memiliki skema warna estetik, banyak icon infografis menarik, dan minim tumpukan teks panjang." },
+                    { key: "A", text: "Presenter mampu menyampaikan isinya dengan intonasi vokal yang menarik tanpa gugup." },
+                    { key: "K", text: "Menyertakan aktivitas kuis cepat berhadiah yang meminta penontonnya ikut aktif mengangkat tangan." }
+                ]
+            },
+            {
+                id: 26,
+                category: "Memilih Buku Pelajaran",
+                text: "Saat membeli atau meminjam buku referensi kejuruan di perpustakaan SMK, saya memilih...",
+                options: [
+                    { key: "V", text: "Buku yang dipenuhi foto berwarna, diagram skematik komponen, atau tabel perbandingan visual." },
+                    { key: "A", text: "Buku yang disajikan dengan narasi bahasa yang komunikatif seperti bercerita langsung." },
+                    { key: "K", text: "Buku saku praktis yang tebal kertasnya pas, mudah dibawa, serta dilengkapi panduan lembar kerja manual." }
+                ]
+            },
+            {
+                id: 27,
+                category: "Menghadapi Tes Esai",
+                text: "Saat mengerjakan lembar jawab soal esai BK yang panjang, saya merasa terbantu bila...",
+                options: [
+                    { key: "V", text: "Boleh menambahkan corak skema pikiran (mindmap) atau tabel ringkas di lembar jawaban." },
+                    { key: "A", text: "Saya boleh membisikkan kata-kata dalam jawaban saya secara lirih untuk memicu ide tulisan." },
+                    { key: "K", text: "Saya diperbolehkan membuat coretan garis besar jawaban terlebih dahulu menggunakan pensil di kertas buram." }
+                ]
+            },
+            {
+                id: 28,
+                category: "Ketika Berkonsentrasi Penuh",
+                text: "Saat saya sedang sangat fokus merakit rangkaian praktikum atau coding program, saya biasanya...",
+                options: [
+                    { key: "V", text: "Tidak menyadari ada gangguan visual kecil di sekitar saya (seperti bayangan bergerak)." },
+                    { key: "A", text: "Merasa sangat terganggu bila ada kebisingan sekecil apa pun di dekat area kerja saya." },
+                    { key: "K", text: "Tanpa sadar menggoyangkan kaki, menggigit bibir bawah, atau memainkan ujung rambut." }
+                ]
+            },
+            {
+                id: 29,
+                category: "Penyusunan Rencana Jadwal",
+                text: "Ketika membuat rencana belajar mingguan secara terorganisasi, saya lebih menyukai...",
+                options: [
+                    { key: "V", text: "Menulisnya di kertas kalender dinding dengan warna-warni spidol atau stiker lucu." },
+                    { key: "A", text: "Mengaturnya lewat alarm pengingat suara (voice alarm) di ponsel saya." },
+                    { key: "K", text: "Langsung mengerjakannya secara berurutan sesuai prioritas tanpa perlu banyak catatan rencana." }
+                ]
+            },
+            {
+                id: 30,
+                category: "Melakukan Uji Coba Mandiri",
+                text: "Jika saya melakukan uji coba belajar baru yang belum pernah diajarkan sebelumnya di SMK, saya lebih percaya diri...",
+                options: [
+                    { key: "V", text: "Membaca gambar diagram blok alur proses kegiatannya secara utuh terlebih dahulu." },
+                    { key: "A", text: "Mendengarkan rekaman panduan langkah-langkah eksperimen audio dari gurunya langsung." },
+                    { key: "K", text: "Langsung mencobanya sendiri dengan memegang alat pemicu uji coba secara fisik di tempat." }
+                ]
+            }
+        ];
+
+        // --- GLOBAL APP STATES ---
+        let currentQuestionIndex = 0;
+        let answers = {}; // stores questionId: 'V' / 'A' / 'K'
+        let userData = { name: '', class: '', major: '' };
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        // --- STRATEGY TEMPLATES ---
+        const strategiesDB = {
+            V: [
+                { id: "v1", text: "Gunakan Mind Mapping (Peta Pikiran) visual warna-warni untuk merangkum teori produktif." },
+                { id: "v2", text: "Tonton video demonstrasi praktikum di YouTube sebelum masuk ruang lab atau bengkel." },
+                { id: "v3", text: "Gunakan pulpen warna berbeda atau highlighter (stabilo) untuk menandai istilah krusial dalam modul." },
+                { id: "v4", text: "Tempel kertas berisi bagan alur kerja (flowchart) di dekat meja belajar kamarmu." }
+            ],
+            A: [
+                { id: "a1", text: "Diskusikan materi pelajaran produktif dengan teman sebangku atau bentuk kelompok belajar lisan." },
+                { id: "a2", text: "Rekam penjelasan guru saat menerangkan teori, lalu dengarkan lagi saat santai/di perjalanan." },
+                { id: "a3", text: "Baca keras-keras rangkuman materi belajar seolah-olah kamu sedang mengajar kelas khayalan." },
+                { id: "a4", text: "Gunakan metode tanya jawab verbal aktif bersama orang tua atau rekan sebelum ujian." }
+            ],
+            K: [
+                { id: "k1", text: "Praktikkan langsung teori yang baru dipelajari sesering mungkin (hands-on experience)." },
+                { id: "k2", text: "Belajarlah sambil melakukan simulasi fisik ringan, seperti berjalan atau memegang model benda." },
+                { id: "k3", text: "Buat jeda belajar singkat 5 menit setiap 25 menit (Metode Pomodoro) untuk meregangkan otot tubuh." },
+                { id: "k4", text: "Buat simulasi roleplay (bermain peran) terkait alur pelayanan pelanggan atau sistem instalasi." }
+            ]
+        };
+
+        // --- DOM ELEMENTS ---
+        const loginSection = document.getElementById('section-login');
+        const introSection = document.getElementById('section-intro');
+        const quizSection = document.getElementById('section-quiz');
+        const resultSection = document.getElementById('section-result');
+
+        const loginForm = document.getElementById('form-login');
+        const inputNama = document.getElementById('input-nama');
+        const inputKelas = document.getElementById('input-kelas');
+        const inputJurusan = document.getElementById('input-jurusan');
+
+        const userBadge = document.getElementById('user-badge');
+        const badgeName = document.getElementById('badge-name');
+        const badgeClass = document.getElementById('badge-class');
+
+        const introUsername = document.getElementById('intro-username');
+        const btnStartQuiz = document.getElementById('btn-start-quiz');
+
+        const quizQuestionNumber = document.getElementById('quiz-question-number');
+        const quizTimer = document.getElementById('quiz-timer');
+        const quizProgressBar = document.getElementById('quiz-progress-bar');
+        const questionIcon = document.getElementById('question-icon');
+        const questionCategory = document.getElementById('question-category');
+        const quizQuestionText = document.getElementById('quiz-question-text');
+        const quizOptionsContainer = document.getElementById('quiz-options-container');
+
+        const btnQuizPrev = document.getElementById('btn-quiz-prev');
+        const btnQuizNext = document.getElementById('btn-quiz-next');
+        const btnOpenGrid = document.getElementById('btn-open-grid');
+
+        const gridModal = document.getElementById('grid-modal');
+        const btnCloseGrid = document.getElementById('btn-close-grid');
+        const btnCloseGridOk = document.getElementById('btn-close-grid-ok');
+        const quizGridContainer = document.getElementById('quiz-grid-container');
+
+        const valVisualPct = document.getElementById('val-visual-pct');
+        const valAuditoriPct = document.getElementById('val-auditori-pct');
+        const valKinestheticPct = document.getElementById('val-kinesthetic-pct');
+        const barVisual = document.getElementById('bar-visual');
+        const barAuditori = document.getElementById('bar-auditori');
+        const barKinesthetic = document.getElementById('bar-kinesthetic');
+        const txtDominant = document.getElementById('txt-dominant');
+        const dominantBadgeBox = document.getElementById('dominant-badge-box');
+        const gayaDeskripsiContainer = document.getElementById('gaya-deskripsi-container');
+        const smkJurusanAdvice = document.getElementById('smk-jurusan-advice');
+        const plannerStrategiesOptions = document.getElementById('planner-strategies-options');
+        const textCommitment = document.getElementById('text-commitment');
+
+        const btnPrintReport = document.getElementById('btn-print-report');
+        const btnRestart = document.getElementById('btn-restart');
+
+        // --- EVENT LISTENERS ---
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            userData.name = inputNama.value.trim();
+            userData.class = inputKelas.value;
+            userData.major = inputJurusan.value;
+
+            // Update global Header user badges
+            badgeName.innerText = userData.name;
+            badgeClass.innerText = `${userData.class} - ${userData.major}`;
+            userBadge.classList.remove('hidden');
+            userBadge.classList.add('flex');
+
+            introUsername.innerText = userData.name;
+
+            // Switch Screen
+            switchScreen(loginSection, introSection);
+        });
+
+        btnStartQuiz.addEventListener('click', () => {
+            switchScreen(introSection, quizSection);
+            startTimer();
+            renderQuestion(0);
+        });
+
+        btnQuizPrev.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion(currentQuestionIndex);
+            }
+        });
+
+        btnQuizNext.addEventListener('click', () => {
+            // Check if current has answer
+            const currentQ = questions[currentQuestionIndex];
+            if (!answers[currentQ.id]) {
+                showToast("Silakan pilih salah satu opsi jawaban terlebih dahulu!", "warning");
+                return;
+            }
+
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion(currentQuestionIndex);
+            } else {
+                // Finish Quiz
+                finishQuiz();
+            }
+        });
+
+        btnOpenGrid.addEventListener('click', () => {
+            renderGridNavigation();
+            gridModal.classList.remove('hidden');
+        });
+
+        btnCloseGrid.addEventListener('click', () => gridModal.classList.add('hidden'));
+        btnCloseGridOk.addEventListener('click', () => gridModal.classList.add('hidden'));
+
+        btnRestart.addEventListener('click', () => {
+            if (confirm("Apakah Anda yakin ingin memulai ulang asesmen ini dari awal? Semua progres jawaban akan dihapus.")) {
+                currentQuestionIndex = 0;
+                answers = {};
+                totalSeconds = 0;
+                textCommitment.value = '';
+                switchScreen(resultSection, quizSection);
+                startTimer();
+                renderQuestion(0);
+            }
+        });
+
+        btnPrintReport.addEventListener('click', () => {
+            window.print();
+        });
+
+        // --- UTILITY FUNCTIONS ---
+        function switchScreen(fromSec, toSec) {
+            fromSec.classList.add('hidden');
+            toSec.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            totalSeconds = 0;
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+                const secs = (totalSeconds % 60).toString().padStart(2, '0');
+                quizTimer.innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // --- TOAST NOTIFICATION ---
+        function showToast(message, type = "info") {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-5 right-5 z-[200] flex items-center gap-3 px-5 py-3 rounded-xl text-sm font-semibold shadow-xl transition-all duration-300 transform translate-y-10 opacity-0`;
+            
+            if (type === "warning") {
+                toast.className += " bg-amber-500 text-white";
+                toast.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> <span>${message}</span>`;
+            } else {
+                toast.className += " bg-emerald-600 text-white";
+                toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
+            }
+
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // --- RENDER CURRENT QUESTION ---
+        function renderQuestion(index) {
+            const q = questions[index];
+            quizQuestionNumber.innerText = `Soal ${index + 1} dari ${questions.length}`;
+            
+            // Progress percentage
+            const progressPct = ((index) / questions.length) * 100;
+            quizProgressBar.style.width = `${progressPct}%`;
+
+            // Set Category Icon based on metadata
+            setCategoryUI(q.category);
+
+            quizQuestionText.innerText = q.text;
+
+            // Generate options
+            quizOptionsContainer.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const isSelected = answers[q.id] === opt.key;
+                const optButton = document.createElement('button');
+                optButton.type = "button";
+                optButton.className = `w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-4 ${
+                    isSelected 
+                    ? 'border-emerald-500 bg-emerald-50/70 shadow-md ring-2 ring-emerald-500/20' 
+                    : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                }`;
+
+                // Label A, B, C mapping
+                const label = String.fromCharCode(65 + idx); // A, B, C
+                
+                optButton.innerHTML = `
+                    <div class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${
+                        isSelected 
+                        ? 'bg-emerald-600 text-white' 
+                        : 'bg-slate-100 text-slate-500'
+                    }">${label}</div>
+                    <div class="text-sm font-medium leading-relaxed ${
+                        isSelected ? 'text-emerald-950 font-semibold' : 'text-slate-700'
+                    }">${opt.text}</div>
+                `;
+
+                optButton.addEventListener('click', () => {
+                    selectOption(q.id, opt.key);
+                });
+
+                quizOptionsContainer.appendChild(optButton);
+            });
+
+            // Adjust navigation buttons states
+            btnQuizPrev.disabled = index === 0;
+            
+            if (index === questions.length - 1) {
+                btnQuizNext.innerHTML = `<span>Selesai & Lihat Hasil</span> <i class="fa-solid fa-flag-checkered text-xs"></i>`;
+                btnQuizNext.className = "px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center gap-2 hover:shadow-lg hover:shadow-indigo-100 active:scale-95 transition-all";
+            } else {
+                btnQuizNext.innerHTML = `<span>Berikutnya</span> <i class="fa-solid fa-arrow-right"></i>`;
+                btnQuizNext.className = "px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 hover:shadow-lg hover:shadow-emerald-100 active:scale-95 transition-all";
+            }
+        }
+
+        function setCategoryUI(category) {
+            questionCategory.innerText = category;
+            
+            // Map icons based on keywords in category
+            let iconHtml = '<i class="fa-solid fa-circle-question"></i>';
+            if (category.includes('Kelas') || category.includes('Pelajaran')) {
+                iconHtml = '<i class="fa-solid fa-chalkboard-user"></i>';
+                questionIcon.className = "w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm";
+            } else if (category.includes('Alat') || category.includes('Praktik') || category.includes('Masalah')) {
+                iconHtml = '<i class="fa-solid fa-screwdriver-wrench"></i>';
+                questionIcon.className = "w-16 h-16 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm";
+            } else if (category.includes('Mengingat') || category.includes('Fokus') || category.includes('Melamun')) {
+                iconHtml = '<i class="fa-solid fa-brain"></i>';
+                questionIcon.className = "w-16 h-16 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm";
+            } else if (category.includes('Bahasa') || category.includes('Komunikasi') || category.includes('Informasi')) {
+                iconHtml = '<i class="fa-solid fa-comments"></i>';
+                questionIcon.className = "w-16 h-16 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm";
+            } else {
+                iconHtml = '<i class="fa-solid fa-award"></i>';
+                questionIcon.className = "w-16 h-16 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm";
+            }
+            questionIcon.innerHTML = iconHtml;
+        }
+
+        function selectOption(questionId, optionKey) {
+            answers[questionId] = optionKey;
+            
+            // Re-render current question immediately to show selected state
+            renderQuestion(currentQuestionIndex);
+
+            // Auto advance with tiny feedback delay for speed run
+            setTimeout(() => {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion(currentQuestionIndex);
+                }
+            }, 250);
+        }
+
+        // --- GRID NAVIGATION MODAL CONTENT ---
+        function renderGridNavigation() {
+            quizGridContainer.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                const isAnswered = answers[q.id] !== undefined;
+                const isCurrent = currentQuestionIndex === idx;
+
+                btn.className = `w-10 h-10 rounded-xl font-bold text-xs flex items-center justify-center transition-all ${
+                    isCurrent 
+                        ? 'bg-emerald-600 text-white ring-2 ring-emerald-300' 
+                        : isAnswered 
+                            ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' 
+                            : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+                }`;
+                btn.innerText = idx + 1;
+
+                btn.addEventListener('click', () => {
+                    currentQuestionIndex = idx;
+                    renderQuestion(idx);
+                    gridModal.classList.add('hidden');
+                });
+
+                quizGridContainer.appendChild(btn);
+            });
+        }
+
+        // --- SCORE CALCULATION & FINISH QUIZ ---
+        function finishQuiz() {
+            stopTimer();
+            quizProgressBar.style.width = "100%";
+            
+            // Calculate scores
+            let countV = 0;
+            let countA = 0;
+            let countK = 0;
+
+            questions.forEach(q => {
+                const ans = answers[q.id];
+                if (ans === 'V') countV++;
+                else if (ans === 'A') countA++;
+                else if (ans === 'K') countK++;
+            });
+
+            const totalAnswers = countV + countA + countK;
+            const pctV = Math.round((countV / totalAnswers) * 100);
+            const pctA = Math.round((countA / totalAnswers) * 100);
+            const pctK = Math.round((countK / totalAnswers) * 100);
+
+            // Update UI Percentages
+            valVisualPct.innerText = `${pctV}%`;
+            valAuditoriPct.innerText = `${pctA}%`;
+            valKinestheticPct.innerText = `${pctK}%`;
+
+            barVisual.style.width = `${pctV}%`;
+            barAuditori.style.width = `${pctA}%`;
+            barKinesthetic.style.width = `${pctK}%`;
+
+            // Determine dominant learning style
+            let dominant = '';
+            let explanation = '';
+            let colorClass = '';
+            let iconClass = '';
+
+            const maxPct = Math.max(pctV, pctA, pctK);
+
+            if (maxPct === pctV) {
+                dominant = "VISUAL (Melihat)";
+                colorClass = "bg-blue-100 text-blue-800";
+                iconClass = "fa-solid fa-eye";
+                explanation = `
+                    <div class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <p class="font-semibold text-slate-900">Otak Anda bekerja optimal saat melihat representasi visual seperti grafik, foto, diagram alur, dan modul berwarna.</p>
+                        <p>Sebagai anak SMK, Anda paling cocok berada di posisi pengerjaan yang mendetail, membaca cetak biru desain (blueprints), menganalisis skema listrik/rangkaian, atau mengolah dokumen desain dan kode pemrograman teratur.</p>
+                        <p><strong>Ciri utama Anda:</strong> Suka mencorat-coret catatan, peka terhadap keindahan warna, rapi dalam penataan berkas, dan mudah mengingat apa yang Anda baca dibanding apa yang Anda dengar.</p>
+                    </div>
+                `;
+            } else if (maxPct === pctA) {
+                dominant = "AUDITORI (Mendengar)";
+                colorClass = "bg-amber-100 text-amber-800";
+                iconClass = "fa-solid fa-ear-listening";
+                explanation = `
+                    <div class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <p class="font-semibold text-slate-900">Otak Anda bekerja paling efisien saat mendengarkan intonasi suara, musik, dan berdiskusi lisan.</p>
+                        <p>Sebagai anak SMK, Anda akan sangat mudah belajar dari penjelasan briefing instruktur, panduan berbasis percakapan di bengkel, mendengarkan masalah bunyi mesin yang janggal, atau menjadi koordinator tim presentasi.</p>
+                        <p><strong>Ciri utama Anda:</strong> Suka membaca sambil bersuara lirih, sering berbicara sendiri saat berkonsentrasi, menikmati diskusi kelompok, dan mudah mengingat lirik lagu atau instruksi lisan.</p>
+                    </div>
+                `;
+            } else {
+                dominant = "KINESTETIK (Gerakan & Praktik)";
+                colorClass = "bg-rose-100 text-rose-800";
+                iconClass = "fa-solid fa-hand-holding-hand";
+                explanation = `
+                    <div class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <p class="font-semibold text-slate-900">Otak Anda paling cepat berkembang bila tubuh ikut bergerak aktif, menyentuh material fisik, dan praktik nyata langsung.</p>
+                        <p>Sebagai anak SMK, ini adalah gaya belajar bawaan yang sangat kuat untuk kegiatan perbengkelan, instalasi hardware komputer, merakit alat kelistrikan, menyajikan hidangan kuliner, atau mengoperasikan peralatan berat secara langsung.</p>
+                        <p><strong>Ciri utama Anda:</strong> Tidak tahan duduk diam mendengarkan teori berjam-jam, menyukai kegiatan 'bongkar-pasang', aktif berbicara dengan gestur tangan, serta lebih cepat hafal setelah melakukan aksi nyata.</p>
+                    </div>
+                `;
+            }
+
+            // Update badge dominant
+            txtDominant.innerText = dominant;
+            dominantBadgeBox.innerHTML = `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold ${colorClass}">
+                    <i class="${iconClass}"></i> ${dominant}
+                </span>
+            `;
+
+            gayaDeskripsiContainer.innerHTML = explanation;
+
+            // Generate SMK advice based on major & style
+            setSMKAdvice(dominant);
+
+            // Populate Strategy Planner options
+            renderStrategyPlanner(pctV, pctA, pctK);
+
+            switchScreen(quizSection, resultSection);
+            showToast("Hasil asesmen berhasil diterbitkan!", "success");
+        }
+
+        // --- JURUSAN & GAYA BELAJAR ADVICE GENERATOR ---
+        function setSMKAdvice(dominantStyle) {
+            const major = userData.major;
+            let advice = "";
+
+            if (dominantStyle.includes("VISUAL")) {
+                advice = `Siswa di jurusan <b>${major}</b> dengan gaya belajar Visual sangat disarankan membuat dokumentasi foto portofolio praktik yang teratur. Cobalah merancang peta skema diagram instalasi/kerja di laptop/hp sebelum memulai pengerjaan fisik di bengkel.`;
+            } else if (dominantStyle.includes("AUDITORI")) {
+                advice = `Siswa di jurusan <b>${major}</b> dengan gaya belajar Auditori sebaiknya rajin berdiskusi dengan instruktur, mendengarkan briefing K3 secara seksama, atau mendengarkan rekaman instruksi pemecahan masalah (troubleshooting) saat bekerja di lab.`;
+            } else {
+                advice = `Siswa di jurusan <b>${major}</b> dengan gaya belajar Kinestetik akan berkembang pesat dengan terus mengasah jam terbang praktik langsung. Manfaatkan simulator interaktif, praktik bongkar pasang, dan libatkan seluruh pancaindra saat berurusan dengan mesin atau sistem produktif.`;
+            }
+
+            smkJurusanAdvice.innerHTML = advice;
+        }
+
+        // --- RENDER STRATEGY PLANNER CHECKLIST ---
+        function renderStrategyPlanner(v, a, k) {
+            plannerStrategiesOptions.innerHTML = '';
+            
+            // Collect strategies matching strong attributes
+            let selectedPool = [];
+            if (v >= 30) selectedPool.push(...strategiesDB.V);
+            if (a >= 30) selectedPool.push(...strategiesDB.A);
+            if (k >= 30) selectedPool.push(...strategiesDB.K);
+            
+            // Fallback if all low
+            if (selectedPool.length === 0) {
+                selectedPool = [...strategiesDB.V, ...strategiesDB.A, ...strategiesDB.K];
+            }
+
+            // Slice or select unique
+            selectedPool = selectedPool.slice(0, 6); // show up to 6 recommended cards
+
+            selectedPool.forEach(strat => {
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-300 transition-all cursor-pointer select-none flex items-start gap-3 relative overflow-hidden group shadow-sm";
+                
+                card.innerHTML = `
+                    <div class="flex-shrink-0 mt-0.5">
+                        <input type="checkbox" id="chk-${strat.id}" class="w-4.5 h-4.5 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500 cursor-pointer">
+                    </div>
+                    <label for="chk-${strat.id}" class="text-xs text-slate-700 font-medium leading-relaxed cursor-pointer flex-grow select-none">
+                        ${strat.text}
+                    </label>
+                `;
+
+                // Add active visual toggle
+                const checkbox = card.querySelector('input');
+                card.addEventListener('click', (e) => {
+                    if (e.target !== checkbox) {
+                        checkbox.checked = !checkbox.checked;
+                    }
+                    if (checkbox.checked) {
+                        card.classList.add('border-emerald-500', 'bg-emerald-50/20', 'ring-1', 'ring-emerald-500/20');
+                    } else {
+                        card.classList.remove('border-emerald-500', 'bg-emerald-50/20', 'ring-1', 'ring-emerald-500/20');
+                    }
+                    updateCommitmentText();
+                });
+
+                plannerStrategiesOptions.appendChild(card);
+            });
+        }
+
+        // --- UPDATE COMMITMENT TEXTAREA DYNAMICALLY ---
+        function updateCommitmentText() {
+            const checkedBoxes = plannerStrategiesOptions.querySelectorAll('input:checked');
+            let text = `Nama saya ${userData.name} (${userData.class} - ${userData.major}). \n\nStrategi belajar efektif personal yang akan saya prioritaskan:\n`;
+            
+            if (checkedBoxes.length === 0) {
+                textCommitment.value = '';
+                return;
+            }
+
+            checkedBoxes.forEach((chk, idx) => {
+                const label = chk.closest('div').nextElementSibling.innerText;
+                text += `${idx + 1}. ${label}\n`;
+            });
+
+            text += `\nKomitmen saya: Saya akan berusaha menerapkannya secara disiplin agar kegiatan belajar saya di SMK berjalan lancar!`;
+            textCommitment.value = text;
+        }
+
+        // --- SETUP PRINT VIEW INTERACTIVE ---
+        window.onbeforeprint = function() {
+            // Adjust form text to plain values on print
+            document.title = `Hasil Gaya Belajar - ${userData.name} (${userData.class})`;
+        };
+    </script>
+</body>
+</html>
